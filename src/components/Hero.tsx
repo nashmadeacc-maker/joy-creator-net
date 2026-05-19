@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import logo from "@/assets/nashmade-logo.png";
+
 
 export const Hero = () => {
   const scrollToProduct = () => {
@@ -10,9 +12,11 @@ export const Hero = () => {
     <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/40 via-background to-background" />
       <div className="relative z-10 text-center px-4 max-w-3xl mx-auto">
-        <p className="text-primary font-display tracking-[0.3em] text-sm mb-4 animate-fade-in">
-          BY NASHMADE
-        </p>
+        <img
+          src={logo}
+          alt="NASHMADE — Born to Outperform"
+          className="h-12 md:h-14 w-auto mx-auto mb-6 animate-fade-in"
+        />
         <h1
           className="text-6xl md:text-8xl font-display font-bold leading-none mb-6 animate-fade-in"
           style={{ animationDelay: "0.1s" }}
