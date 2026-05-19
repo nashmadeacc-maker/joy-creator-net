@@ -25,7 +25,7 @@ export const Hero = () => {
         <img
           src={mark}
           alt="NASHMADE mark"
-          className="h-20 md:h-24 w-auto mx-auto mb-6 animate-fade-in drop-shadow-sm"
+          className="h-44 md:h-56 lg:h-64 w-auto mx-auto mb-8 animate-fade-in drop-shadow-md"
         />
 
         {/* Brand name */}
