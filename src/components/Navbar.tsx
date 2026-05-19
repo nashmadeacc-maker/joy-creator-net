@@ -6,10 +6,10 @@ import name from "@/assets/nashmade-name.png";
 export const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="NASHMADE">
-          <img src={mark} alt="" className="h-9 w-9 object-contain" />
-          <img src={name} alt="NASHMADE" className="h-4 w-auto object-contain hidden sm:block" />
+      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-3" aria-label="NASHMADE">
+          <img src={mark} alt="" className="h-14 w-14 object-contain" />
+          <img src={name} alt="NASHMADE" className="h-6 md:h-7 w-auto object-contain hidden sm:block" />
         </Link>
         <div className="flex items-center gap-4">
           <a
