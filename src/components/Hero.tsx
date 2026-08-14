@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import mark from "@/assets/nashmade-mark.png";
 import nameImg from "@/assets/nashmade-name.png";
 import slogan from "@/assets/nashmade-slogan.png";
+import ironbiteLogo from "@/assets/ironbite-logo.png.asset.json";
 
 export const Hero = () => {
   const scrollToProduct = () => {
@@ -10,7 +11,7 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-16">
+    <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-10">
       {/* Background layers */}
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/60 via-background to-background" />
       <img
@@ -21,13 +22,6 @@ export const Hero = () => {
       />
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        {/* Brand mark */}
-        <img
-          src={mark}
-          alt="NASHMADE mark"
-          className="h-44 md:h-56 lg:h-64 w-auto mx-auto mb-8 animate-fade-in drop-shadow-md"
-        />
-
         {/* Brand name */}
         <img
           src={nameImg}
