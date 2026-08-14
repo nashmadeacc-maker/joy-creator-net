@@ -50,8 +50,6 @@ const Index = () => {
     <div className="min-h-screen">
       <Navbar />
       <main className="pt-16">
-        <Hero />
-
         {/* Media Banner */}
         <section className="w-full">
           <div className="relative w-full aspect-[21/9] sm:aspect-[21/8] max-h-[420px] bg-secondary/50 overflow-hidden border-y-2 border-dashed border-primary/30 flex items-center justify-center">
@@ -65,6 +63,9 @@ const Index = () => {
             </div>
           </div>
         </section>
+
+        <Hero />
+
 
         {/* Product Section */}
         <section id="product" className="container mx-auto px-4 py-20">
