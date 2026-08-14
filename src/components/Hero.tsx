@@ -41,11 +41,12 @@ export const Hero = () => {
         </div>
 
         {/* Product hero */}
-        <h1
-          className="text-6xl md:text-8xl font-display font-bold leading-none mb-5 animate-fade-in"
-          style={{ animationDelay: "0.2s" }}
-        >
-          IRON<span className="text-primary">BITE</span>
+        <h1 className="mb-5 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+          <img
+            src={ironbiteLogo.url}
+            alt="IRONBITE"
+            className="w-full max-w-2xl h-auto mx-auto"
+          />
         </h1>
         <p
           className="text-muted-foreground text-lg md:text-xl mb-6 font-body max-w-xl mx-auto animate-fade-in"
