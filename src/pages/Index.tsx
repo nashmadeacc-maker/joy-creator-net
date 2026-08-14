@@ -52,6 +52,20 @@ const Index = () => {
       <main className="pt-16">
         <Hero />
 
+        {/* Media Banner */}
+        <section className="w-full">
+          <div className="relative w-full aspect-[21/9] sm:aspect-[21/8] max-h-[420px] bg-secondary/50 overflow-hidden border-y-2 border-dashed border-primary/30 flex items-center justify-center">
+            <div className="text-center px-6">
+              <p className="font-display text-base sm:text-lg tracking-[0.3em] uppercase text-muted-foreground">
+                IRONBITE — In Action
+              </p>
+              <p className="text-xs font-body mt-2 text-muted-foreground/70">
+                21:9 media slot · drop a photo or video here
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Product Section */}
         <section id="product" className="container mx-auto px-4 py-20">
           <div className="grid md:grid-cols-2 gap-12 items-center">
