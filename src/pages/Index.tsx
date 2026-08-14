@@ -54,24 +54,14 @@ const Index = () => {
 
         {/* Media Banner */}
         <section className="w-full">
-          <div className="relative w-full aspect-[21/9] sm:aspect-[21/8] max-h-[420px] bg-secondary/40 overflow-hidden">
-            <img
-              src="/banner-placeholder.jpg"
-              alt="IRONBITE in action"
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).style.display = "none";
-              }}
-            />
-            <div className="absolute inset-0 flex items-center justify-center text-center px-6 pointer-events-none">
-              <div className="text-foreground/40">
-                <p className="font-display text-sm tracking-[0.3em] uppercase">
-                  Drop your photo or video here
-                </p>
-                <p className="text-xs font-body mt-1">
-                  21:9 banner · replace /banner-placeholder.jpg or swap the src below
-                </p>
-              </div>
+          <div className="relative w-full aspect-[21/9] sm:aspect-[21/8] max-h-[420px] bg-secondary/50 overflow-hidden border-y-2 border-dashed border-primary/30 flex items-center justify-center">
+            <div className="text-center px-6">
+              <p className="font-display text-base sm:text-lg tracking-[0.3em] uppercase text-muted-foreground">
+                IRONBITE — In Action
+              </p>
+              <p className="text-xs font-body mt-2 text-muted-foreground/70">
+                21:9 media slot · drop a photo or video here
+              </p>
             </div>
           </div>
         </section>
