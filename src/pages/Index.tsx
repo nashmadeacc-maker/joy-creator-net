@@ -20,21 +20,18 @@ const features = [
 const TAGLINES: Record<string, string> = {
   "portable base": "Wanna get creative? Build your custom range with your own 1x2s, 2x4s and targets.",
   "complete range kit": "Unbox and shoot. Everything you need to set up your range in seconds.",
-  "pro kit": "Heavy-duty galvanized steel built to survive heavy use, high volume, and extreme weather.",
 };
 
 const rank = (title: string) => {
   const t = title.toLowerCase();
   if (t.includes("base")) return 0;
-  if (t.includes("complete")) return 1;
-  return 2;
+  return 1;
 };
 
 const taglineFor = (title: string) => {
   const t = title.toLowerCase();
   if (t.includes("base")) return TAGLINES["portable base"];
   if (t.includes("complete")) return TAGLINES["complete range kit"];
-  if (t.includes("pro")) return TAGLINES["pro kit"];
   return "";
 };
 
