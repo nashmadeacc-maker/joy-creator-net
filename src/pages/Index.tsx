@@ -185,7 +185,7 @@ const Index = () => {
               PICK YOUR <span className="text-primary">SETUP</span>
             </h2>
             <p className="text-muted-foreground font-body mt-3 max-w-lg mx-auto">
-              Three ways to run the IRONBITE system — from bare base to full instructor-grade kit.
+              Two ways to run the IRONBITE system — from bare base to the full ready-to-shoot kit.
             </p>
           </div>
 
@@ -196,7 +196,7 @@ const Index = () => {
           ) : ordered.length === 0 ? (
             <p className="text-center text-muted-foreground font-body py-16">No products found.</p>
           ) : (
-            <div className="grid md:grid-cols-3 gap-6 items-start">
+            <div className="grid md:grid-cols-2 gap-8 items-start max-w-3xl mx-auto">
               {ordered.map((p) => (
                 <ProductCard
                   key={p.node.id}
