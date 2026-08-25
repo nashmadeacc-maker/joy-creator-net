@@ -219,14 +219,13 @@ const Index = () => {
                     <th className="text-left py-3 font-display tracking-wider font-normal"> </th>
                     <th className="py-3 font-display tracking-wider text-xs">BASE</th>
                     <th className="py-3 font-display tracking-wider text-xs text-primary">RANGE KIT</th>
-                    <th className="py-3 font-display tracking-wider text-xs">PRO KIT</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparison.map((row) => (
                     <tr key={row.label} className="border-b border-border/50">
                       <td className="py-3 text-muted-foreground">{row.label}</td>
-                      {[row.base, row.kit, row.pro].map((val, i) => (
+                      {[row.base, row.kit].map((val, i) => (
                         <td key={i} className="py-3 text-center">
                           {val ? (
                             <Check className="h-4 w-4 mx-auto text-primary" />
