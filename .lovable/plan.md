@@ -1,45 +1,61 @@
-# Sitio bilingüe: México (MXN) y Estados Unidos (USD)
+# NASHMADE — Hero limpio + 3 productos
 
-Una sola web con dos versiones regionales, cada una con su idioma, moneda y checkout bajo las reglas de su país.
+## 1. Hero: quitar NASHMADE y "Born to Outperform"
+
+Se retiran del hero el logo de nombre NASHMADE y el slogan (siguen visibles en el navbar y se agregan al footer, para que la marca no se pierda).
+
+Para que no quede hueco, el hero se recompone así:
 
 ```text
-nashmade.com/mx  -> Español, precios en MXN, checkout México
-nashmade.com/us  -> Inglés,  precios en USD, checkout Estados Unidos
+[ Media slot 21:9 ]
+        |
+   LOGO IRONBITE (más grande, protagonista)
+   subtítulo corto
+   [ VER PRODUCTOS ]  (scroll a la sección de productos)
 ```
 
-## Qué se construye
+- Altura del hero reducida (de min-h-80vh a ~55-60vh) para que el media banner y los productos se vean juntos.
+- El logo IRONBITE crece para ocupar el espacio liberado.
+- Se quita el precio fijo "$149.00" del hero: ahora hay 3 precios distintos, el precio vive en cada tarjeta de producto.
+- La marca circular NM de fondo se conserva como textura.
+- El slogan "BORN TO OUTPERFORM" pasa al footer, centrado sobre el copyright.
 
-1. **Rutas por región**
-   - `/mx/...` (español) y `/us/...` (inglés). La raíz `/` detecta el idioma del navegador y redirige a la versión correspondiente.
-   - Selector MX/US en el navbar (bandera + moneda) para cambiar cuando quieras. La elección se recuerda.
+## 2. Tres productos
 
-2. **Traducción de textos**
-   - Un archivo de textos por idioma (`es` y `en`) con todo el copy del sitio: hero, features, botones, carrito, footer, mensajes de error.
-   - Los componentes dejan de tener texto fijo y leen del diccionario.
-   - Los nombres y descripciones de producto vienen de Shopify; para tenerlos traducidos hay que agregar las traducciones en Shopify (ver notas).
+Se crean en Shopify los dos productos nuevos y se mantiene IRONBITE, renombrado como línea completa:
 
-3. **Moneda y checkout por país**
-   - Las consultas a Shopify se hacen con el contexto de país (`@inContext(country: MX)` o `US`), así los precios llegan ya en MXN o USD.
-   - El carrito se crea con la identidad de comprador del país correcto, por lo que el checkout de Shopify se abre en el idioma, moneda, impuestos y métodos de pago de ese mercado.
-   - Si cambias de región con productos en el carrito, se recrea el carrito en la nueva moneda.
+1. **The Complete Range Kit** — "Unbox and shoot. Everything you need to set up your range in seconds."
+   Producto ancla, marcado como *MOST POPULAR*. Precio sugerido $149.
+2. **Portable Base Only** — "Wanna get creative? Build your custom range with your own 1x2s, 2x4s and targets."
+   Entrada de gama. Precio sugerido $89.
+3. **All-Weather Tactical Pro Kit** — "Heavy-duty galvanized steel built to survive heavy use, high volume, and extreme weather."
+   Enfocado a instructores, con variantes de pack: 1, 3, 5 y 10 unidades. Precio sugerido $199 / $549 / $875 / $1,650.
 
-4. **SEO**
-   - `<html lang>` correcto por versión, títulos y descripciones traducidos, y etiquetas `hreflang` que enlazan `/mx` y `/us` entre sí para que Google muestre la versión correcta en cada país.
+Los precios son propuesta: dime los tuyos y los ajusto antes de crearlos.
+
+## 3. Distribución de la landing
+
+```text
+Navbar (NM + NASHMADE + carrito)
+Media slot 21:9
+Hero IRONBITE (limpio, CTA)
+Sección PRODUCTOS — 3 tarjetas lado a lado
+  [ Portable Base ] [ Complete Range Kit ★ ] [ Pro Kit ]
+  imagen · nombre · frase · precio · ADD TO CART
+Comparativa rápida (qué incluye cada kit)
+BUILT DIFFERENT (features actuales)
+CTA final
+Footer (slogan + copyright)
+```
+
+- El kit central se destaca con borde rojo y badge.
+- El Pro Kit muestra selector de pack (1/3/5/10) en la tarjeta y en su página de detalle.
+- Cada tarjeta enlaza a su página de producto (ya existe /product/:handle).
 
 ## Detalles técnicos
 
-- `src/i18n/` con `es.ts`, `en.ts`, un tipo compartido y un hook `useI18n()` que resuelve región + idioma desde la URL.
-- `App.tsx`: rutas anidadas bajo `/:region` con validación (`mx` | `us`), redirección desde `/`, y un provider de región.
-- `src/lib/shopify.ts`: `storefrontApiRequest` recibe `countryCode` y lo inyecta en la directiva `@inContext`; las queries de producto se ajustan.
-- `src/stores/cartStore.ts`: `cartCreate` con `buyerIdentity: { countryCode }`; se limpia y recrea el carrito al cambiar de región.
-- Formato de precio con `Intl.NumberFormat` (`es-MX`/MXN, `en-US`/USD).
-- Metadatos con React Helmet o actualización directa del `<head>` por ruta.
-
-## Lo que hay que configurar en Shopify (fuera del código)
-
-- **Shopify Markets**: activar los mercados México y Estados Unidos, con MXN y USD, para que los precios por país existan. Sin esto, el sitio mostrará las dos regiones pero en la moneda base de la tienda.
-- **Impuestos**: IVA para México y sales tax para EE.UU. se configuran en Shopify; el checkout los aplica automáticamente según el mercado.
-- **Envíos**: zonas y tarifas por país.
-- **Traducciones de producto**: título y descripción en ambos idiomas se cargan en Shopify (app de traducción) para que la API los devuelva por idioma.
-
-Puedo dejar el código listo ahora y luego te guío paso a paso en la configuración de Shopify.
+- `src/components/Hero.tsx`: eliminar imports/bloques de `nashmade-name` y `nashmade-slogan`, agrandar logo IRONBITE, quitar precio, ajustar altura y CTA.
+- `src/pages/Index.tsx`: reemplazar la sección de producto único por una grilla de 3 productos alimentada por `fetchProducts`, ordenada por handle; agregar tabla comparativa y slogan en el footer.
+- `src/pages/ProductDetail.tsx`: ya soporta variantes, sirve para los packs del Pro Kit.
+- Shopify: crear los 2 productos nuevos (con variantes de pack en el Pro Kit) y actualizar el título/descripción del actual.
+- Sin imágenes propias todavía: las tarjetas usan placeholder hasta que subas fotos.
