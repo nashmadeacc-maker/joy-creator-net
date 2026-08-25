@@ -36,11 +36,11 @@ const taglineFor = (title: string) => {
 };
 
 const comparison = [
-  { label: "Portable base", base: true, kit: true, pro: true },
-  { label: "Targets & hardware included", base: false, kit: true, pro: true },
-  { label: "Ready to shoot out of the box", base: false, kit: true, pro: true },
-  { label: "Galvanized all-weather steel", base: false, kit: false, pro: true },
-  { label: "Multi-unit packs (1/3/5/10)", base: false, kit: false, pro: true },
+  { label: "Portable base", base: true, kit: true },
+  { label: "Targets & hardware included", base: false, kit: true },
+  { label: "Ready to shoot out of the box", base: false, kit: true },
+  { label: "Windproof, anti-fall stability", base: true, kit: true },
+  { label: "Universal 1×2 / 2×4 mount", base: true, kit: true },
 ];
 
 const ProductCard = ({ product, featured }: { product: ShopifyProduct; featured: boolean }) => {
