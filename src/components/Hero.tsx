@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import mark from "@/assets/nashmade-mark.png";
-import nameImg from "@/assets/nashmade-name.png";
-import slogan from "@/assets/nashmade-slogan.png";
 import ironbiteLogo from "@/assets/ironbite-logo.png.asset.json";
 
 export const Hero = () => {
@@ -11,7 +9,7 @@ export const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden pt-10">
+    <section className="relative min-h-[52vh] md:min-h-[58vh] flex items-center justify-center overflow-hidden py-14 md:py-16">
       {/* Background layers */}
       <div className="absolute inset-0 bg-gradient-to-b from-secondary/60 via-background to-background" />
       <img
@@ -22,51 +20,27 @@ export const Hero = () => {
       />
 
       <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        {/* Brand name */}
-        <img
-          src={nameImg}
-          alt="NASHMADE"
-          className="h-7 md:h-9 w-auto mx-auto mb-3 animate-fade-in"
-          style={{ animationDelay: "0.1s" }}
-        />
-
-        {/* Slogan with accent lines */}
-        <div
-          className="flex items-center justify-center gap-3 mb-10 animate-fade-in"
-          style={{ animationDelay: "0.15s" }}
-        >
-          <span className="h-px w-8 bg-primary/60" />
-          <img src={slogan} alt="Born to Outperform" className="h-2.5 md:h-3 w-auto opacity-80" />
-          <span className="h-px w-8 bg-primary/60" />
-        </div>
-
         {/* Product hero */}
-        <h1 className="mb-5 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <h1 className="mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
           <img
             src={ironbiteLogo.url}
             alt="IRONBITE"
-            className="w-full max-w-2xl h-auto mx-auto"
+            className="w-full max-w-3xl h-auto mx-auto"
           />
         </h1>
         <p
-          className="text-muted-foreground text-lg md:text-xl mb-6 font-body max-w-xl mx-auto animate-fade-in"
-          style={{ animationDelay: "0.25s" }}
+          className="text-muted-foreground text-lg md:text-xl mb-8 font-body max-w-xl mx-auto animate-fade-in"
+          style={{ animationDelay: "0.2s" }}
         >
           Ultra-portable tactical target silhouette base. Windproof. Anti-fall. Everything in the box.
-        </p>
-        <p
-          className="text-3xl font-display font-bold text-foreground mb-8 animate-fade-in"
-          style={{ animationDelay: "0.3s" }}
-        >
-          $149.00
         </p>
         <Button
           size="lg"
           onClick={scrollToProduct}
           className="font-display tracking-wider animate-fade-in"
-          style={{ animationDelay: "0.35s" }}
+          style={{ animationDelay: "0.3s" }}
         >
-          LEARN MORE
+          VIEW PRODUCTS
           <ChevronDown className="ml-2 h-4 w-4" />
         </Button>
       </div>
