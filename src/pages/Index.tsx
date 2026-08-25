@@ -20,30 +20,27 @@ const features = [
 const TAGLINES: Record<string, string> = {
   "portable base": "Wanna get creative? Build your custom range with your own 1x2s, 2x4s and targets.",
   "complete range kit": "Unbox and shoot. Everything you need to set up your range in seconds.",
-  "pro kit": "Heavy-duty galvanized steel built to survive heavy use, high volume, and extreme weather.",
 };
 
 const rank = (title: string) => {
   const t = title.toLowerCase();
   if (t.includes("base")) return 0;
-  if (t.includes("complete")) return 1;
-  return 2;
+  return 1;
 };
 
 const taglineFor = (title: string) => {
   const t = title.toLowerCase();
   if (t.includes("base")) return TAGLINES["portable base"];
   if (t.includes("complete")) return TAGLINES["complete range kit"];
-  if (t.includes("pro")) return TAGLINES["pro kit"];
   return "";
 };
 
 const comparison = [
-  { label: "Portable base", base: true, kit: true, pro: true },
-  { label: "Targets & hardware included", base: false, kit: true, pro: true },
-  { label: "Ready to shoot out of the box", base: false, kit: true, pro: true },
-  { label: "Galvanized all-weather steel", base: false, kit: false, pro: true },
-  { label: "Multi-unit packs (1/3/5/10)", base: false, kit: false, pro: true },
+  { label: "Portable base", base: true, kit: true },
+  { label: "Targets & hardware included", base: false, kit: true },
+  { label: "Ready to shoot out of the box", base: false, kit: true },
+  { label: "Windproof, anti-fall stability", base: true, kit: true },
+  { label: "Universal 1×2 / 2×4 mount", base: true, kit: true },
 ];
 
 const ProductCard = ({ product, featured }: { product: ShopifyProduct; featured: boolean }) => {
@@ -188,7 +185,7 @@ const Index = () => {
               PICK YOUR <span className="text-primary">SETUP</span>
             </h2>
             <p className="text-muted-foreground font-body mt-3 max-w-lg mx-auto">
-              Three ways to run the IRONBITE system — from bare base to full instructor-grade kit.
+              Two ways to run the IRONBITE system — from bare base to the full ready-to-shoot kit.
             </p>
           </div>
 
@@ -199,7 +196,7 @@ const Index = () => {
           ) : ordered.length === 0 ? (
             <p className="text-center text-muted-foreground font-body py-16">No products found.</p>
           ) : (
-            <div className="grid md:grid-cols-3 gap-6 items-start">
+            <div className="grid md:grid-cols-2 gap-8 items-start max-w-3xl mx-auto">
               {ordered.map((p) => (
                 <ProductCard
                   key={p.node.id}
@@ -222,14 +219,13 @@ const Index = () => {
                     <th className="text-left py-3 font-display tracking-wider font-normal"> </th>
                     <th className="py-3 font-display tracking-wider text-xs">BASE</th>
                     <th className="py-3 font-display tracking-wider text-xs text-primary">RANGE KIT</th>
-                    <th className="py-3 font-display tracking-wider text-xs">PRO KIT</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparison.map((row) => (
                     <tr key={row.label} className="border-b border-border/50">
                       <td className="py-3 text-muted-foreground">{row.label}</td>
-                      {[row.base, row.kit, row.pro].map((val, i) => (
+                      {[row.base, row.kit].map((val, i) => (
                         <td key={i} className="py-3 text-center">
                           {val ? (
                             <Check className="h-4 w-4 mx-auto text-primary" />
